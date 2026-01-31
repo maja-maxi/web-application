@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Orto Runner</title>
+  <link rel="icon" href="assets/svg/text.svg">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="layout">
+    <section class="left">
+      <div class="left-logo">
+        <svg class="logo-svg" width="220" height="90" viewBox="0 0 220 90" role="img">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#2f669c"/>
+              <stop offset="1" stop-color="#f5e381"/>
+            </linearGradient>
+          </defs>
+
+          <path d="M62 62c-12 0-22-8-22-18 0-9 8-16 18-17 3-10 14-17 27-17 15 0 28 9 30 21 11 1 20 8 20 18 0 11-11 20-25 20H62z"
+                fill="rgba(255,255,255,.75)" stroke="rgba(31,42,68,.14)" stroke-width="2"/>
+
+          <text x="110" y="47" text-anchor="middle"
+                font-size="22" font-weight="900" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial"
+                fill="url(#g1)">Orto Runner</text>
+
+          <text x="110" y="68" text-anchor="middle"
+                font-size="12" font-weight="800" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial"
+                fill="rgba(31,42,68,.70)">gra ortograficzna</text>
+        </svg>
+      </div>
+
+      <p class="left-desc">
+        <strong>Orto Runner</strong> to szybka gra z dwoma torami, w której ćwiczysz poprawną pisownię.
+        Wybieraj lewy lub prawy tor tak, aby przejść przez bramkę z <b style="color:rgb(130, 183, 117)">dobrym</b> słowem.
+        Za poprawną odpowiedź dostajesz punkt, a za <b style="color:hsl(0, 43%, 58%)">błędną</b> tracisz życie -
+        a na dole pojawi się podpowiedź, żeby łatwiej zapamiętać zasadę!
+      </p>
+
+      <div id="errorBox" class="error-box hidden" role="status"></div>
+    </section>
+
+    <section class="center">
+      <div id="question" class="question" >
+        Kliknij w tor, aby wystartować.
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="game"></canvas>
+      </div>
+
+      <div id="info" class="info" role="status" ></div>
+
+      <div id="endOverlay" class="end-overlay hidden" role="dialog" >
+        <div class="end-card">
+          <div id="endTitle" class="end-title">KONIEC</div>
+          <div id="endSubtitle" class="end-subtitle">Kliknij w tor, aby zagrać ponownie.</div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="right">
+      <div class="card">
+        <h2 class="card-title">Sterowanie</h2>
+        <ul class="list">
+          <li><strong>Kliknięcie w tor</strong> - start / restart po końcu gry</li>
+          <li><strong>Kliknięcie</strong> - wybór lewego/prawego toru</li>
+          <li><kbd>←</kbd><kbd>→</kbd> - wybór toru</li>
+          <li><kbd>R</kbd> - reset</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Sterowanie grą</h2>
+        <div class="buttons">
+          <button id="btnStart" class="btn" type="button">Start</button>
+          <button id="btnReset" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+        <p class="note">
+          Koniec gry: gdy stracisz wszystkie życia albo odpowiesz na wszystkie słowa.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Statystyki</h2>
+        <div class="stats">
+          <div class="stat">
+            <div class="num" id="score">0</div>
+            <div class="label">Punkty</div>
+          </div>
+
+          <div class="stat">
+            <div class="num lives-num">
+              <span class="heart">♥</span>
+              <span id="livesUI">3</span>
+            </div>
+            <div class="label">Życia</div>
+          </div>
+
+          <div class="stat">
+            <div class="num" id="leftUI">0</div>
+            <div class="label">Pozostało</div>
+          </div>
+
+          <div class="stat">
+            <div class="num" id="best">0</div>
+            <div class="label">Rekord</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="js/bank.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
