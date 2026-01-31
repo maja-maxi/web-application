@@ -325,3 +325,52 @@ kbd{
   .stats{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .question{ font-size: 16px; }
 }
+/* MOBILE FIX: większy canvas */
+@media (max-width: 980px){
+  /* na mobile 100vh bywa kłamliwe, użyj dynamic viewport */
+  .layout{
+    min-height: 100dvh;
+  }
+
+  /* niech środek ma realną wysokość */
+  .center{
+    height: 72dvh;        /* możesz dać 75–85dvh */
+    min-height: 520px;    /* zabezpieczenie na większych tel. */
+  }
+
+  /* mniej miejsca na overlaye, więcej na grę */
+  .canvas-wrap{
+    margin-top: 46px;
+    margin-bottom: 34px;
+    min-height: 0;        /* ważne przy flex */
+  }
+
+  /* opcjonalnie: żeby lewy/prawy panel nie udawały "pełnej wysokości" */
+  .left, .right{
+    height: auto;
+    max-height: none;
+  }
+}
+
+@media (max-width: 620px){
+  .center{
+    height: 78dvh;        /* na bardzo małych ekranach daj więcej */
+    min-height: 480px;
+  }
+
+  .center .question{
+    font-size: 14px;
+    padding: 8px 10px;
+  }
+
+  .toast{
+    height: 26px;
+    font-size: 12px;
+  }
+
+  .canvas-wrap{
+    margin-top: 42px;
+    margin-bottom: 30px;
+  }
+}
+
